@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Due Diligence Fiscale Assistita - Catone</title>
+
+    <!-- Swiss Modern Typography: Archivo (bold display) + Nunito (clean body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (SWISS MODERN THEME)
+           =========================================== */
+        :root {
+            /* Colors: Pure white, pure black, red accent */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f8f8;
+            --text-primary: #000000;
+            --text-secondary: #444444;
+            --accent: #ff3300;
+            --grid-color: rgba(0, 0, 0, 0.08);
+
+            /* Typography */
+            --font-display: 'Archivo', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --title-size: clamp(2rem, 6vw, 5rem);
+            --h2-size: clamp(1.5rem, 4vw, 3.5rem);
+            --h3-size: clamp(1.125rem, 2.5vw, 2rem);
+            --body-size: clamp(0.875rem, 1.5vw, 1.125rem);
+            --small-size: clamp(0.75rem, 1.2vw, 0.95rem);
+
+            /* Spacing */
+            --slide-padding: clamp(1.5rem, 5vw, 5rem);
+            --content-gap: clamp(1rem, 2.5vw, 2.5rem);
+            --element-gap: clamp(0.5rem, 1.2vw, 1rem);
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.5;
+        }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: var(--bg-primary);
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===========================================
+           SWISS GRID BACKGROUND
+           Signature element - visible grid lines
+           =========================================== */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--title-size);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--element-gap);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--h2-size);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--content-gap);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--h3-size);
+            line-height: 1.3;
+            margin-bottom: var(--element-gap);
+        }
+
+        p, li {
+            font-size: var(--body-size);
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.75rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: var(--element-gap);
+        }
+
+        .small-text {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           LAYOUT COMPONENTS
+           =========================================== */
+
+        /* Title slide: Asymmetric layout with red accent bar */
+        .title-slide .slide-content {
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-bottom: calc(var(--slide-padding) * 1.5);
+        }
+
+        .title-slide h1 {
+            max-width: 15ch;
+            position: relative;
+            padding-left: clamp(1rem, 2vw, 2rem);
+        }
+
+        .title-slide h1::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: clamp(4px, 0.5vw, 8px);
+            background: var(--accent);
+        }
+
+        /* Lists: Clean, spacious */
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--element-gap);
+        }
+
+        ul li {
+            position: relative;
+            padding-left: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* Numbered lists for workflows */
+        ol {
+            list-style: none;
+            counter-reset: step-counter;
+            display: flex;
+            flex-direction: column;
+            gap: var(--element-gap);
+        }
+
+        ol li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: clamp(2.5rem, 4vw, 3.5rem);
+        }
+
+        ol li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            color: var(--accent);
+            width: clamp(1.75rem, 2.5vw, 2rem);
+            text-align: right;
+        }
+
+        /* Two-column comparison layout */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            margin-top: var(--content-gap);
+        }
+
+        .comparison-column h3 {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--element-gap);
+        }
+
+        .comparison-column:first-child h3 {
+            color: var(--text-secondary);
+        }
+
+        .comparison-column:last-child h3 {
+            color: var(--accent);
+        }
+
+        /* Result badge (40 ore → 4 ore) */
+        .result {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-top: var(--element-gap);
+            padding-top: var(--element-gap);
+            border-top: 2px solid var(--grid-color);
+        }
+
+        .result.highlight {
+            color: var(--accent);
+        }
+
+        /* Geometric accent shapes */
+        .accent-shape {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .accent-circle {
+            width: clamp(80px, 15vw, 200px);
+            height: clamp(80px, 15vw, 200px);
+            border: clamp(3px, 0.5vw, 6px) solid var(--accent);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .accent-square {
+            width: clamp(60px, 12vw, 150px);
+            height: clamp(60px, 12vw, 150px);
+            background: var(--accent);
+            opacity: 0.08;
+        }
+
+        /* Contact info */
+        .contact {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            color: var(--accent);
+            margin-top: var(--content-gap);
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(clamp(20px, 3vh, 40px));
+            transition:
+                opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal:nth-child(4) { transition-delay: 0.4s; }
+        .reveal:nth-child(5) { transition-delay: 0.5s; }
+        .reveal:nth-child(6) { transition-delay: 0.6s; }
+
+        /* List items animate individually */
+        ul li.reveal:nth-child(1) { transition-delay: 0.2s; }
+        ul li.reveal:nth-child(2) { transition-delay: 0.3s; }
+        ul li.reveal:nth-child(3) { transition-delay: 0.4s; }
+        ul li.reveal:nth-child(4) { transition-delay: 0.5s; }
+        ul li.reveal:nth-child(5) { transition-delay: 0.6s; }
+        ul li.reveal:nth-child(6) { transition-delay: 0.7s; }
+
+        ol li.reveal:nth-child(1) { transition-delay: 0.2s; }
+        ol li.reveal:nth-child(2) { transition-delay: 0.3s; }
+        ol li.reveal:nth-child(3) { transition-delay: 0.4s; }
+        ol li.reveal:nth-child(4) { transition-delay: 0.5s; }
+        ol li.reveal:nth-child(5) { transition-delay: 0.6s; }
+        ol li.reveal:nth-child(6) { transition-delay: 0.7s; }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(1rem, 3vw, 2rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(8px, 1vh, 12px);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border: 2px solid var(--text-primary);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.3);
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           =========================================== */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(1rem, 3vw, 2.5rem);
+                --content-gap: clamp(0.75rem, 2vw, 1.5rem);
+                --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            }
+        }
+
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 2.5vw, 2rem);
+                --content-gap: clamp(0.5rem, 1.5vw, 1rem);
+                --h2-size: clamp(1.125rem, 3vw, 2rem);
+                --body-size: clamp(0.75rem, 1.2vw, 0.95rem);
+            }
+
+            .nav-dots, .progress-bar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: var(--content-gap);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Navigation dots -->
+    <nav class="nav-dots"></nav>
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide title-slide">
+        <div class="slide-content">
+            <h1 class="reveal">Due Diligence<br>Fiscale Assistita</h1>
+            <p class="subtitle reveal">Catone</p>
+        </div>
+        <div class="accent-shape accent-circle" style="top: 10%; right: 10%;"></div>
+    </section>
+
+    <!-- SLIDE 2: IL PROBLEMA -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Il Problema</h2>
+            <ul>
+                <li class="reveal">40 ore manuali per DD completa</li>
+                <li class="reveal">200+ PDF da classificare manualmente</li>
+                <li class="reveal">8 dichiarazioni da confrontare (Redditi SC, IVA, 770, F24, Bilancio)</li>
+                <li class="reveal">Errore umano = responsabilità professionale</li>
+                <li class="reveal">Cliente aspetta giorni per il report</li>
+            </ul>
+        </div>
+        <div class="accent-shape accent-square" style="bottom: 15%; left: 8%;"></div>
+    </section>
+
+    <!-- SLIDE 3: WORKFLOW ATTUALE -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Workflow Attuale</h2>
+            <ol>
+                <li class="reveal">Email → richiesta documenti</li>
+                <li class="reveal">ZIP/OneDrive → ricevi 200 PDF</li>
+                <li class="reveal">Excel → track completezza manualmente</li>
+                <li class="reveal">Apri ogni PDF → classifica a mano</li>
+                <li class="reveal">Verifica incrociata → 770 vs F24, IVA vs liquidazioni</li>
+                <li class="reveal">Word → report finale</li>
+            </ol>
+            <div class="result reveal">= 40 ore lavoro manuale</div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: COME FUNZIONA CATONE -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Come Funziona Catone</h2>
+            <ol>
+                <li class="reveal">Carica ZIP (anche 200 file insieme)</li>
+                <li class="reveal">Classificazione automatica in 3 minuti (28 tipi documenti)</li>
+                <li class="reveal">Estrazione dati strutturati (Qwen + Claude)</li>
+                <li class="reveal">10 verifiche incrociate automatiche</li>
+                <li class="reveal">Tu rivedi solo le anomalie</li>
+                <li class="reveal">Export report PPTX/Word pronto</li>
+            </ol>
+            <div class="result highlight reveal">= 4 ore lavoro professionale</div>
+        </div>
+        <div class="accent-shape accent-circle" style="top: 15%; left: 5%;"></div>
+    </section>
+
+    <!-- SLIDE 5: VERIFICHE AUTOMATICHE -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Verifiche Automatiche</h2>
+            <p class="small-text reveal" style="margin-bottom: var(--content-gap);">6 principali su 10 totali</p>
+            <ul>
+                <li class="reveal">770 vs F24: ritenute dichiarate = versamenti effettivi?</li>
+                <li class="reveal">IRES/IRAP vs F24: saldo + acconti pagati nei termini?</li>
+                <li class="reveal">IVA mensile vs F24: ogni mese coperto?</li>
+                <li class="reveal">LIPE/VH vs liquidazioni: coerenza dichiarato vs periodico?</li>
+                <li class="reveal">VE50: volume affari contabile = dichiarazione IVA?</li>
+                <li class="reveal">RF4 vs Bilancio: risultato fiscale = utile civilistico?</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: ESEMPIO CONCRETO - Verifica 770 -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Esempio Concreto: Verifica 770</h2>
+            <div class="comparison">
+                <div class="comparison-column">
+                    <h3 class="reveal">PRIMA (manuale)</h3>
+                    <ul>
+                        <li class="reveal">Apri 770 dipendenti → 48 righe ritenute</li>
+                        <li class="reveal">Apri 770 autonomi → 23 righe</li>
+                        <li class="reveal">Apri 12 F24 mensili</li>
+                        <li class="reveal">Confronta codice tributo per codice tributo</li>
+                        <li class="reveal">Calcola scadenze (weekend, festività, agosto→20)</li>
+                        <li class="reveal">Check ravvedimento se ritardo</li>
+                    </ul>
+                    <div class="result reveal">= 6 ore</div>
+                </div>
+                <div class="comparison-column">
+                    <h3 class="reveal">DOPO (Catone)</h3>
+                    <ul>
+                        <li class="reveal">Carica documenti</li>
+                        <li class="reveal">Click "Esegui verifica 770"</li>
+                        <li class="reveal">Tabella con delta automatici</li>
+                        <li class="reveal">Tu verifichi solo righe rosse/gialle</li>
+                    </ul>
+                    <div class="result highlight reveal">= 20 minuti</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: COSA RIMANE TUO -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Cosa Rimane Tuo</h2>
+            <p class="reveal" style="font-weight: 600; margin-bottom: var(--content-gap);">NON automatizziamo il giudizio professionale:</p>
+            <ul>
+                <li class="reveal">Tu decidi se anomalia è grave o spiegabile</li>
+                <li class="reveal">Tu scrivi la sintesi per il cliente</li>
+                <li class="reveal">Tu approvi/modifichi ogni classificazione dubbia</li>
+                <li class="reveal">Tu esporti quando sei pronto</li>
+            </ul>
+            <p class="reveal" style="font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; margin-top: var(--content-gap); padding-top: var(--content-gap); border-top: 2px solid var(--grid-color);">
+                Catone fa il lavoro meccanico.<br>
+                Tu fai il lavoro che richiede competenza.
+            </p>
+        </div>
+        <div class="accent-shape accent-square" style="top: 20%; right: 10%;"></div>
+    </section>
+
+    <!-- SLIDE 8: AFFIDABILITÀ -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Affidabilità</h2>
+            <ul>
+                <li class="reveal">94% accuracy classificazione documenti</li>
+                <li class="reveal">15 validatori matematici interni</li>
+                <li class="reveal">Ogni verifica tracciabile (audit trail)</li>
+                <li class="reveal">Puoi aprire PDF originale da ogni dato</li>
+                <li class="reveal">Override manuale sempre possibile</li>
+                <li class="reveal">Nessun dato esce dal tuo studio (self-hosted disponibile)</li>
+            </ul>
+        </div>
+        <div class="accent-shape accent-circle" style="bottom: 10%; right: 15%;"></div>
+    </section>
+
+    <!-- SLIDE 9: PRICING -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Pricing</h2>
+            <div class="reveal" style="margin-bottom: var(--content-gap);">
+                <h3 style="color: var(--accent); margin-bottom: clamp(0.5rem, 1vw, 1rem);">€250/anno</h3>
+                <p class="small-text" style="margin-bottom: var(--element-gap);">Include:</p>
+                <ul>
+                    <li>Pratiche illimitate</li>
+                    <li>Tutti gli aggiornamenti normativi</li>
+                    <li>Export report illimitati</li>
+                    <li>Supporto email diretto</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: PROSSIMI PASSI -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Prossimi Passi</h2>
+            <ol>
+                <li class="reveal">Demo con tuo caso reale (non slide, pratica vera)</li>
+                <li class="reveal">Prova 30 giorni - cancellabile anytime</li>
+                <li class="reveal">Supporto onboarding 1-to-1</li>
+            </ol>
+            <div class="contact reveal">luca@catone.ai</div>
+        </div>
+        <div class="accent-shape accent-square" style="top: 10%; left: 10%;"></div>
+        <div class="accent-shape accent-circle" style="bottom: 15%; right: 8%;"></div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Handles navigation, animations, and progress
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupProgressBar();
+                this.setupNavDots();
+            }
+
+            setupIntersectionObserver() {
+                const options = {
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            this.currentSlide = Array.from(this.slides).indexOf(entry.target);
+                            this.updateProgress();
+                            this.updateNavDots();
+                        }
+                    });
+                }, options);
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        this.nextSlide();
+                    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.prevSlide();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.goToSlide(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.goToSlide(this.slides.length - 1);
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                let touchStartY = 0;
+                let touchEndY = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.changedTouches[0].screenY;
+                });
+
+                document.addEventListener('touchend', (e) => {
+                    touchEndY = e.changedTouches[0].screenY;
+                    this.handleSwipe();
+                });
+
+                this.handleSwipe = () => {
+                    const swipeThreshold = 50;
+                    const diff = touchStartY - touchEndY;
+
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
+                };
+            }
+
+            setupProgressBar() {
+                this.progressBar = document.querySelector('.progress-bar');
+                this.updateProgress();
+            }
+
+            setupNavDots() {
+                const navDotsContainer = document.querySelector('.nav-dots');
+                navDotsContainer.innerHTML = ''; // Clear any existing dots
+
+                this.slides.forEach((slide, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot';
+                    if (index === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                    navDotsContainer.appendChild(dot);
+                });
+
+                this.navDots = document.querySelectorAll('.nav-dot');
+            }
+
+            updateProgress() {
+                const progress = ((this.currentSlide + 1) / this.slides.length) * 100;
+                this.progressBar.style.width = `${progress}%`;
+            }
+
+            updateNavDots() {
+                this.navDots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === this.currentSlide);
+                });
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize presentation
+        new SlidePresentation();
+    </script>
+</body>
+</html>
